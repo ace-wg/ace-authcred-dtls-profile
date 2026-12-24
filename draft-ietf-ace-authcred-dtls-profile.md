@@ -48,7 +48,6 @@ normative:
   RFC8323:
   RFC8392:
   RFC9549:
-  RFC8446:
   RFC8610:
   RFC8747:
   RFC8949:
@@ -63,6 +62,7 @@ normative:
   RFC9608:
   RFC9618:
   RFC9679:
+  RFC9846:
   SHA-256:
     author:
       org: NIST
@@ -89,15 +89,15 @@ This document updates the Datagram Transport Layer Security (DTLS) profile for A
 
 # Introduction # {#intro}
 
-The Authentication and Authorization for Constrained Environments (ACE) framework {{RFC9200}} defines an architecture to enforce access control for constrained devices. A client (C) requests an evidence of granted permissions from an authorization server (AS) in the form of an access token, then uploads the access token to the target resource server (RS), and finally accesses protected resources at the RS according to what is specified in the access token.
+The Authentication and Authorization for Constrained Environments (ACE) framework {{RFC9200}} defines an architecture to enforce access control for constrained devices. A client (C) requests evidence of granted permissions in the form of an access token from an authorization server (AS), then uploads the access token to the target resource server (RS), and finally accesses protected resources at the RS according to what is specified in the access token.
 
 The framework has as main building blocks the OAuth 2.0 framework {{RFC6749}}, the Constrained Application Protocol (CoAP) {{RFC7252}} for message transfer, Concise Binary Object Representation (CBOR) {{RFC8949}} for compact encoding, and CBOR Object Signing and Encryption (COSE) {{RFC9052}}{{RFC9053}} for self-contained protection of access tokens.
 
-Separate profile documents define in detail how the participants in the ACE architecture communicate, especially as to the security protocols that they use. In particular, the ACE profile defined in {{RFC9202}} specifies how Datagram Transport Layer Security (DTLS) {{RFC6347}}{{RFC9147}} is used to protect communications with transport-layer security in the ACE architecture. The profile has been extended in {{RFC9430}}, in order to allow the alternative use of Transport Layer Security (TLS) {{RFC8446}} when CoAP is transported over TCP or WebSockets {{RFC8323}}.
+Separate profile documents define in detail how the participants in the ACE architecture communicate, especially as to the security protocols that those participants use. In particular, the ACE profile defined in {{RFC9202}} specifies how Datagram Transport Layer Security (DTLS) {{RFC6347}}{{RFC9147}} is used to protect communications with transport-layer security in the ACE architecture. The profile has been extended in {{RFC9430}}, in order to allow the alternative use of Transport Layer Security (TLS) {{RFC9846}} when CoAP is transported over TCP or WebSockets {{RFC8323}}.
 
 The DTLS profile defined in {{RFC9202}} allows C and the RS to establish a DTLS session with peer authentication based on symmetric or asymmetric cryptography. For the latter case, the profile defines a Raw Public Key (RPK) mode (see {{Section 3.2 of RFC9202}}), where authentication relies on the public keys of the two peers as raw public keys {{RFC7250}}.
 
-That is, C specifies its public key to the AS when requesting an access token and the AS provides such public key to the target RS as included in the issued access token. When issuing the access token, the AS also provides C with the public key of the RS. Then, C and the RS use their asymmetric keys when performing the DTLS handshake, as defined in {{RFC7250}}.
+That is, C specifies its public key to the AS when requesting an access token and the AS provides the public key of C to the target RS as included in the issued access token. When issuing the access token, the AS also provides C with the public key of the RS. Then, C and the RS use their asymmetric keys when performing the DTLS handshake, as defined in {{RFC7250}}.
 
 Per {{RFC9202}}, the DTLS profile admits only a COSE_Key object {{RFC9052}} as the format of authentication credentials to use for specifying the public keys of C and the RS as raw public keys. However, it is desirable that additional formats of authentication credentials can be used, such as enhanced raw public keys or public key certificates.
 
@@ -117,13 +117,13 @@ In particular, this document updates {{RFC9202}} as follows.
 
 When using the updated RPK mode, the raw public keys of C and the RS do not have to be of the same format. That is, it is possible to have both public keys as a COSE_Key object or as a CCS, or instead one as a COSE_Key object while the other one as a CCS. When both raw public keys are COSE_Keys, it is possible to have both COSE_Keys transported by value, or both identified by reference, or one transported by value while the other one identified by reference.
 
-When using the certificate mode, the certificates of C and the RS do not have to be of the same format. That is, it is possible to have both as X.509 certificates, or both as C509 certificates, or one as an X.509 certificate while the other one as a C509 certificate. Furthermore, it is possible to have both certificates transported by value, or both identified by reference, or one transported by value while the other one identified by reference.
+When using the certificate mode, the certificates of C and the RS do not have to be of the same format. That is, it is possible to have both certificates as X.509 certificates, or both as C509 certificates, or one as an X.509 certificate while the other one as a C509 certificate. Furthermore, it is possible to have both certificates transported by value, or both identified by reference, or one transported by value while the other one identified by reference.
 
 Also, the RPK mode and the certificate mode can be combined. That is, it is possible that one of the two authentication credentials is a certificate, while the other one is a raw public key.
 
-The effective provisioning of an authentication credential identified by reference builds on the assumption that the recipient is storing the authentication credential by value, or is able to retrieve it from a trusted source by means of the reference obtained. If that assumption does not hold, the authentication credential will have to be provided by value.
+The effective provisioning of an authentication credential identified by reference builds on the assumption that the recipient is storing the authentication credential by value or is able to retrieve it from a trusted source by means of the reference obtained. If that assumption does not hold, the authentication credential needs to be provided by value.
 
-The decision about whether providing authentication credentials by value or by reference depending on the specific situation is left to application policies at C and the AS. Furthermore, C and the AS could explicitly coordinate with each other about exchanging the authentication credentials of C and the RS as transported by value or instead identified by reference, e.g., by relying on the coordination method defined in {{I-D.ietf-ace-workflow-and-params}}.
+The decision about providing authentication credentials by value or by reference is left to application policies at C and the AS, which can take into account the specific C and RS involved in the present ACE execution. Furthermore, C and the AS could explicitly coordinate with each other about exchanging the authentication credentials of C and the RS as transported by value or instead identified by reference, e.g., by relying on the coordination method defined in {{I-D.ietf-ace-workflow-and-params}}.
 
 When using the formats introduced in this document, authentication credentials are specified by means of the CWT Confirmation Methods "kccs", "x5bag", "x5chain", "x5t", "x5u", "c5b", "c5c", "c5t", and "c5u" that are defined in {{I-D.ietf-ace-edhoc-oscore-profile}}.
 
@@ -133,7 +133,7 @@ What is defined in this document is seamlessly applicable if TLS is used instead
 
 {::boilerplate bcp14-tagged}
 
-Readers are expected to be familiar with the terms and concepts described in the ACE framework for Authentication and Authorization {{RFC9200}}{{RFC9201}} and in its DTLS profile {{RFC9202}}, as well as with terms and concepts related to CBOR Web Tokens (CWTs) {{RFC8392}} and CWT Confirmation Methods {{RFC8747}}.
+Readers are expected to be familiar with the terms and concepts described in the ACE framework {{RFC9200}}{{RFC9201}} and in its DTLS profile {{RFC9202}}, as well as with terms and concepts related to CWTs {{RFC8392}} and CWT Confirmation Methods {{RFC8747}}.
 
 The terminology for entities in the considered architecture is defined in OAuth 2.0 {{RFC6749}}. In particular, this includes client (C), resource server (RS), and authorization server (AS).
 
@@ -141,11 +141,11 @@ Readers are also expected to be familiar with the terms and concepts related to 
 
 Note that the term "endpoint" is used here following its OAuth definition {{RFC6749}}, aimed at denoting resources such as /token and /introspect at the AS, and /authz-info at the RS. The CoAP definition, which is "\[a\]n entity participating in the CoAP protocol" {{RFC7252}}, is not used in this document.
 
-This document also refers to the term "authentication credential", which denotes the information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of authentication credentials are CWT Claims Sets (CCSs) {{RFC8392}}, X.509 certificates {{RFC5280}}, and C509 certificates {{I-D.ietf-cose-cbor-encoded-cert}}.
+This document also refers to the term "authentication credential", which denotes information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of formats of authentication credentials are CCSs {{RFC8392}}, X.509 certificates {{RFC5280}}, and C509 certificates {{I-D.ietf-cose-cbor-encoded-cert}}.
 
 ## Notations
 
-Examples throughout this document are expressed in CBOR diagnostic notation as defined in {{Section 8 of RFC8949}} and {{Appendix G of RFC8610}}. Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.
+Examples throughout this document are expressed in CBOR extended diagnostic notation as defined in {{Section 8 of RFC8949}} and {{Appendix G of RFC8610}} ("diagnostic notation"). Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.
 
 In the CBOR diagnostic notation used in this document, constructs of the form e'SOME_NAME' are replaced by the value assigned to SOME_NAME in the CDDL model shown in {{fig-cddl-model}} of {{sec-cddl-model}}. For example, {e'x5chain' : h'3081...cb02'} stands for {24 : h'3081...cb02'}.
 
@@ -238,7 +238,7 @@ It is not required that both public keys are wrapped by a CCS. That is, one of t
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-ccs title="Access Token Response Example for RPK Mode, with the Public Key of the RS Wrapped by a CCS, Conveyed within \"rs_cnf\""}
+{: #fig-example-AS-to-C-ccs title="Access Token Response Example for RPK Mode, with the Public Key of the RS Wrapped by a CCS Conveyed within \"rs_cnf\""}
 
 ## Raw Public Keys as COSE\_Keys Identified by Reference # {#sec-rpk-mode-ckt}
 
@@ -258,7 +258,7 @@ If the raw public key of the RS is specified as a COSE_Key object COSE_KEY_RS an
 
 * The payload of the access token response is as defined in {{Section 3.2.1 of RFC9202}}, with the difference that the "rs_cnf" parameter {{RFC9201}} MUST contain a "ckt" structure, with value the thumbprint of COSE_KEY_RS.
 
-When both public keys are specified as COSE_Key objects, it is possible to have both transported by value, or both identified by reference, or one transported by value while the other one identified by reference.
+When both public keys are specified as COSE_Key objects, it is possible to have them both transported by value, or both identified by reference, or one transported by value while the other one identified by reference.
 
 Note that the use of COSE Key thumbprints per {{RFC9679}} is applicable only to authentication credentials that are COSE_Key objects. That is, the 'ckt' structure MUST NOT be used to identify authentication credentials of other formats and that include a COSE_Key object as part of their content, such as CCSs as defined in {{sec-rpk-mode-kccs}} of this document.
 
@@ -359,7 +359,7 @@ If the authentication credential AUTH_CRED_RS of the RS is a public key certific
 
 For the "req_cnf" parameter of the access token request, the "rs_cnf" parameter of the access token response, and the "cnf" claim of the access token, the structures "x5bag", "x5chain", "x5t", "x5u", "c5b", "c5c", "c5t", and "c5u" are defined in {{I-D.ietf-ace-edhoc-oscore-profile}}, together with their identifiers.
 
-When using either of the structures, the specified authentication credential is just the end-entity certificate.
+When using either of the structures above, the specified authentication credential is just the end-entity certificate.
 
 As per {{RFC6347}} and {{RFC9147}}, a public key certificate is specified in the Certificate message of the DTLS handshake. For X.509 certificates, the TLS Certificate Type is "X509", as defined in {{RFC6091}}. For C509 certificates, the TLS certificate type is "C509 Certificate", as defined in {{I-D.ietf-cose-cbor-encoded-cert}}.
 
@@ -396,7 +396,7 @@ Finally, one of the two authentication credentials can be a public key certifica
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-C-to-AS-x509 title="Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Transported by Value within \"req_cnf\""}
+{: #fig-example-C-to-AS-x509 title="Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Transported by Value within \"req_cnf\""}
 
 {{fig-example-AS-to-C-x509}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5chain" structure, transporting by value only the X.509 certificate of the RS.
 
@@ -428,11 +428,11 @@ Finally, one of the two authentication credentials can be a public key certifica
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-x509 title="Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Transported by Value within \"rs_cnf\""}
+{: #fig-example-AS-to-C-x509 title="Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Transported by Value within \"rs_cnf\""}
 
 The following shows a variation of the two previous examples, where X.509 certificates used as authentication credentials are instead identified by reference.
 
-{{fig-example-C-to-AS-x509-ref}} shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying by reference its X.509 certificate.
+{{fig-example-C-to-AS-x509-ref}} shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying its X.509 certificate by reference.
 
 ~~~~~~~~~~~
    POST coaps://as.example.com/token
@@ -447,9 +447,9 @@ The following shows a variation of the two previous examples, where X.509 certif
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-C-to-AS-x509-ref title="Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Identified by Reference within \"req_cnf\""}
+{: #fig-example-C-to-AS-x509-ref title="Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Identified by Reference within \"req_cnf\""}
 
-{{fig-example-AS-to-C-x509-ref}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying by reference the X.509 certificate of the RS.
+{{fig-example-AS-to-C-x509-ref}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying the X.509 certificate of the RS by reference.
 
 ~~~~~~~~~~~
    2.01 Created
@@ -467,7 +467,7 @@ The following shows a variation of the two previous examples, where X.509 certif
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-x509-ref title="Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Identified by Reference within \"rs_cnf\""}
+{: #fig-example-AS-to-C-x509-ref title="Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Identified by Reference within \"rs_cnf\""}
 
 # Security Considerations # {#sec-security-considerations}
 
@@ -475,13 +475,13 @@ The security considerations from {{RFC9200}} and {{RFC9202}} apply to this docum
 
 * When using the CWT Confirmation Method 'ckt' for identifying by reference a COSE_Key object that is used for specifying a raw public key, the security considerations from {{RFC9679}} apply.
 
-* When using public key certificates as authentication credentials, the security considerations from {{Section C.2 of RFC8446}} apply.
+* When using public key certificates as authentication credentials, the security considerations from {{Section C.2 of RFC9846}} apply.
 
 * When using X.509 certificates as authentication credentials, the security considerations from {{RFC5280}}, {{RFC6818}}, {{RFC9549}}, {{RFC9598}}, {{RFC9608}}, and {{RFC9618}} apply.
 
 * When using C509 certificates as authentication credentials, the security considerations from {{I-D.ietf-cose-cbor-encoded-cert}} apply.
 
-Consistent with the ACE architecture, C and the RS securely obtain each others' authentication credential from the AS acting as trusted third party, i.e., through the access token response sent to C and through the issued access token uploaded to the RS, respectively.
+Consistent with the ACE architecture, C and the RS securely obtain each others' authentication credential from the AS acting as trusted third party, i.e., through the access token response sent to C and through the issued access token uploaded at the RS, respectively.
 
 Nevertheless, C and the RS are responsible for verifying the integrity and validity of obtained authentication credentials when those are CCSs or public key certificates as defined in this document.
 
@@ -499,7 +499,7 @@ This document has no actions for IANA.
 
 # Examples with Hybrid Settings # {#ssec-example-hybrid}
 
-This section provides additional examples where, within the same ACE execution workflow, C and the RS use different formats of raw public keys (see {{ssec-example-hybrid-1}}), or different formats of certificates (see {{ssec-example-hybrid-2}}), or a combination of the RPK mode and certificate mode (see {{ssec-example-hybrid-3}}).
+This section provides additional examples where, within the same ACE execution, C and the RS use different formats of raw public keys (see {{ssec-example-hybrid-1}}), or different formats of certificates (see {{ssec-example-hybrid-2}}), or a combination of the RPK mode and certificate mode (see {{ssec-example-hybrid-3}}).
 
 ## RPK Mode (Raw Public Keys of Different Formats) # {#ssec-example-hybrid-1}
 
@@ -590,7 +590,7 @@ This section provides additional examples where, within the same ACE execution w
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-C-to-AS-x509-2 title="Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Transported by Value within \"req_cnf\""}
+{: #fig-example-C-to-AS-x509-2 title="Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Transported by Value within \"req_cnf\""}
 
 {{fig-example-AS-to-C-c509}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5c" structure, transporting by value only the C509 certificate of the RS.
 
@@ -624,11 +624,11 @@ This section provides additional examples where, within the same ACE execution w
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-c509 title="Access Token Response Example for Certificate Mode with a C509 Certificate as Authentication Credential of the RS, Transported by Value within \"rs_cnf\""}
+{: #fig-example-AS-to-C-c509 title="Access Token Response Example for Certificate Mode, with a C509 Certificate as the Authentication Credential of the RS Transported by Value within \"rs_cnf\""}
 
-The following shows a variation of the two previous examples, where certificates used as authentication credentials are instead identified by reference.
+The following shows a variation of the two previous examples, where the certificates used as authentication credentials are instead identified by reference.
 
-{{fig-example-C-to-AS-x509-ref-2}} shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying by reference its X.509 certificate.
+{{fig-example-C-to-AS-x509-ref-2}} shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying its X.509 certificate by reference.
 
 ~~~~~~~~~~~
    POST coaps://as.example.com/token
@@ -643,9 +643,9 @@ The following shows a variation of the two previous examples, where certificates
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-C-to-AS-x509-ref-2 title="Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Identified by Reference within \"req_cnf\""}
+{: #fig-example-C-to-AS-x509-ref-2 title="Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Identified by Reference within \"req_cnf\""}
 
-{{fig-example-AS-to-C-c509-ref-2}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5t" structure, identifying by reference the C509 certificate of the RS.
+{{fig-example-AS-to-C-c509-ref-2}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5t" structure, identifying the C509 certificate of the RS by reference.
 
 ~~~~~~~~~~~
    2.01 Created
@@ -663,7 +663,7 @@ The following shows a variation of the two previous examples, where certificates
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-c509-ref-2 title="Access Token Response Example for Certificate Mode with a C509 Certificate as Authentication Credential of the RS, Identified by Reference within \"rs_cnf\""}
+{: #fig-example-AS-to-C-c509-ref-2 title="Access Token Response Example for Certificate Mode, with a C509 Certificate as the Authentication Credential of the RS Identified by Reference within \"rs_cnf\""}
 
 ## Combination of RPK Mode and Certificate Mode # {#ssec-example-hybrid-3}
 
@@ -744,7 +744,7 @@ The following shows a variation of the two previous examples, where certificates
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-x509-3 title="Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Transported by Value within \"rs_cnf\""}
+{: #fig-example-AS-to-C-x509-3 title="Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Transported by Value within \"rs_cnf\""}
 
 The following shows a variation of the two previous examples, where one authentication credential is a raw public key specified by a COSE_Key Object and the other authentication credential is an X.509 certificate, with both credentials identified by reference.
 
@@ -765,7 +765,7 @@ The following shows a variation of the two previous examples, where one authenti
 ~~~~~~~~~~~
 {: #fig-example-C-to-AS-ckt-2 title="Access Token Request Example for RPK Mode, with the Public Key of C Specified as a COSE_Key Object Identified by Reference within \"req_cnf\""}
 
-{{fig-example-AS-to-C-x509-ref-2}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying by reference the X.509 certificate of the RS.
+{{fig-example-AS-to-C-x509-ref-2}} shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying the X.509 certificate of the RS by reference.
 
 ~~~~~~~~~~~
    2.01 Created
@@ -783,7 +783,7 @@ The following shows a variation of the two previous examples, where one authenti
      }
    }
 ~~~~~~~~~~~
-{: #fig-example-AS-to-C-x509-ref-2 title="Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Identified by Reference within \"rs_cnf\""}
+{: #fig-example-AS-to-C-x509-ref-2 title="Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Identified by Reference within \"rs_cnf\""}
 
 # CDDL Model # {#sec-cddl-model}
 {:removeinrfc}
@@ -796,10 +796,16 @@ kccs = 11
 x5chain = 24
 c5c = 26
 ~~~~~~~~~~~~~~~~~~~~
-{: #fig-cddl-model title="CDDL Model" artwork-align="left"}
+{: #fig-cddl-model title="CDDL Model"}
 
 # Document Updates # {#sec-document-updates}
 {:removeinrfc}
+
+## Version -04 to -05 ## {#sec-04-05}
+
+* Updated references.
+
+* Editorial fixes and improvements.
 
 ## Version -03 to -04 ## {#sec-03-04}
 
