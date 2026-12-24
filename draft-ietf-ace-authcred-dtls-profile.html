@@ -10,23 +10,23 @@
 <meta content="
        This document updates the Datagram Transport Layer Security (DTLS) profile for Authentication and Authorization for Constrained Environments (ACE). In particular, it specifies the use of additional formats of authentication credentials for establishing a DTLS session, when peer authentication is based on asymmetric cryptography. Therefore, this document updates RFC 9202. What is defined in this document is seamlessly applicable also if the profile uses Transport Layer Security (TLS) instead of DTLS, as defined in RFC 9430. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-ietf-ace-authcred-dtls-profile-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-ace-authcred-dtls-profile.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -62,7 +62,6 @@
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -111,7 +110,6 @@
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -176,7 +174,6 @@
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1030,7 +1027,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1045,11 +1042,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Authentication Credentials DTLS profile</td>
-<td class="right">June 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiloca &amp; Preuß Mattsson</td>
-<td class="center">Expires 30 December 2026</td>
+<td class="center">Expires 27 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1062,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc9202" class="eref">9202</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-28" class="published">28 June 2026</time>
+<time datetime="2026-12-24" class="published">24 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-30">30 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-27">27 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1119,7 +1116,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 30 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 27 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1226,16 +1223,19 @@ svg {
             <p id="section-toc.1-1.9.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-document-updates" class="internal xref">Document Updates</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
+                <p id="section-toc.1-1.9.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-version-04-to-05" class="internal xref">Version -04 to -05</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-C.2" class="auto internal xref">C.2</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
+                <p id="section-toc.1-1.9.2.2.1"><a href="#appendix-C.2" class="auto internal xref">C.2</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
-                <p id="section-toc.1-1.9.2.3.1"><a href="#appendix-C.3" class="auto internal xref">C.3</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+                <p id="section-toc.1-1.9.2.3.1"><a href="#appendix-C.3" class="auto internal xref">C.3</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
-                <p id="section-toc.1-1.9.2.4.1"><a href="#appendix-C.4" class="auto internal xref">C.4</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
+                <p id="section-toc.1-1.9.2.4.1"><a href="#appendix-C.4" class="auto internal xref">C.4</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.5">
+                <p id="section-toc.1-1.9.2.5.1"><a href="#appendix-C.5" class="auto internal xref">C.5</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
 </li>
             </ul>
 </li>
@@ -1254,11 +1254,11 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">The Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> defines an architecture to enforce access control for constrained devices. A client (C) requests an evidence of granted permissions from an authorization server (AS) in the form of an access token, then uploads the access token to the target resource server (RS), and finally accesses protected resources at the RS according to what is specified in the access token.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-1">The Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> defines an architecture to enforce access control for constrained devices. A client (C) requests evidence of granted permissions in the form of an access token from an authorization server (AS), then uploads the access token to the target resource server (RS), and finally accesses protected resources at the RS according to what is specified in the access token.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">The framework has as main building blocks the OAuth 2.0 framework <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, the Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> for message transfer, Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> for compact encoding, and CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span> for self-contained protection of access tokens.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">Separate profile documents define in detail how the participants in the ACE architecture communicate, especially as to the security protocols that they use. In particular, the ACE profile defined in <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> specifies how Datagram Transport Layer Security (DTLS) <span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span><span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> is used to protect communications with transport-layer security in the ACE architecture. The profile has been extended in <span>[<a href="#RFC9430" class="cite xref">RFC9430</a>]</span>, in order to allow the alternative use of Transport Layer Security (TLS) <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span> when CoAP is transported over TCP or WebSockets <span>[<a href="#RFC8323" class="cite xref">RFC8323</a>]</span>.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-3">Separate profile documents define in detail how the participants in the ACE architecture communicate, especially as to the security protocols that those participants use. In particular, the ACE profile defined in <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> specifies how Datagram Transport Layer Security (DTLS) <span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span><span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> is used to protect communications with transport-layer security in the ACE architecture. The profile has been extended in <span>[<a href="#RFC9430" class="cite xref">RFC9430</a>]</span>, in order to allow the alternative use of Transport Layer Security (TLS) <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> when CoAP is transported over TCP or WebSockets <span>[<a href="#RFC8323" class="cite xref">RFC8323</a>]</span>.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">The DTLS profile defined in <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span> allows C and the RS to establish a DTLS session with peer authentication based on symmetric or asymmetric cryptography. For the latter case, the profile defines a Raw Public Key (RPK) mode (see <span><a href="https://rfc-editor.org/rfc/rfc9202#section-3.2" class="relref">Section 3.2</a> of [<a href="#RFC9202" class="cite xref">RFC9202</a>]</span>), where authentication relies on the public keys of the two peers as raw public keys <span>[<a href="#RFC7250" class="cite xref">RFC7250</a>]</span>.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">That is, C specifies its public key to the AS when requesting an access token and the AS provides such public key to the target RS as included in the issued access token. When issuing the access token, the AS also provides C with the public key of the RS. Then, C and the RS use their asymmetric keys when performing the DTLS handshake, as defined in <span>[<a href="#RFC7250" class="cite xref">RFC7250</a>]</span>.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-5">That is, C specifies its public key to the AS when requesting an access token and the AS provides the public key of C to the target RS as included in the issued access token. When issuing the access token, the AS also provides C with the public key of the RS. Then, C and the RS use their asymmetric keys when performing the DTLS handshake, as defined in <span>[<a href="#RFC7250" class="cite xref">RFC7250</a>]</span>.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">Per <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span>, the DTLS profile admits only a COSE_Key object <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> as the format of authentication credentials to use for specifying the public keys of C and the RS as raw public keys. However, it is desirable that additional formats of authentication credentials can be used, such as enhanced raw public keys or public key certificates.<a href="#section-1-6" class="pilcrow">¶</a></p>
 <p id="section-1-7">This document enables the use of such additional formats in the DTLS profile, by defining how the public keys of C and the RS can be specified by means of CBOR Web Token (CWT) Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, or C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1-8">This document also enables the DTLS profile to use the CWT Confirmation Method 'ckt' defined in <span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span> when using a COSE_Key object for specifying a raw public key, thus allowing to identifying the COSE_Key object by reference alternatively to transporting it by value.<a href="#section-1-8" class="pilcrow">¶</a></p>
@@ -1280,10 +1280,10 @@ svg {
 </li>
       </ul>
 <p id="section-1-11">When using the updated RPK mode, the raw public keys of C and the RS do not have to be of the same format. That is, it is possible to have both public keys as a COSE_Key object or as a CCS, or instead one as a COSE_Key object while the other one as a CCS. When both raw public keys are COSE_Keys, it is possible to have both COSE_Keys transported by value, or both identified by reference, or one transported by value while the other one identified by reference.<a href="#section-1-11" class="pilcrow">¶</a></p>
-<p id="section-1-12">When using the certificate mode, the certificates of C and the RS do not have to be of the same format. That is, it is possible to have both as X.509 certificates, or both as C509 certificates, or one as an X.509 certificate while the other one as a C509 certificate. Furthermore, it is possible to have both certificates transported by value, or both identified by reference, or one transported by value while the other one identified by reference.<a href="#section-1-12" class="pilcrow">¶</a></p>
+<p id="section-1-12">When using the certificate mode, the certificates of C and the RS do not have to be of the same format. That is, it is possible to have both certificates as X.509 certificates, or both as C509 certificates, or one as an X.509 certificate while the other one as a C509 certificate. Furthermore, it is possible to have both certificates transported by value, or both identified by reference, or one transported by value while the other one identified by reference.<a href="#section-1-12" class="pilcrow">¶</a></p>
 <p id="section-1-13">Also, the RPK mode and the certificate mode can be combined. That is, it is possible that one of the two authentication credentials is a certificate, while the other one is a raw public key.<a href="#section-1-13" class="pilcrow">¶</a></p>
-<p id="section-1-14">The effective provisioning of an authentication credential identified by reference builds on the assumption that the recipient is storing the authentication credential by value, or is able to retrieve it from a trusted source by means of the reference obtained. If that assumption does not hold, the authentication credential will have to be provided by value.<a href="#section-1-14" class="pilcrow">¶</a></p>
-<p id="section-1-15">The decision about whether providing authentication credentials by value or by reference depending on the specific situation is left to application policies at C and the AS. Furthermore, C and the AS could explicitly coordinate with each other about exchanging the authentication credentials of C and the RS as transported by value or instead identified by reference, e.g., by relying on the coordination method defined in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>.<a href="#section-1-15" class="pilcrow">¶</a></p>
+<p id="section-1-14">The effective provisioning of an authentication credential identified by reference builds on the assumption that the recipient is storing the authentication credential by value or is able to retrieve it from a trusted source by means of the reference obtained. If that assumption does not hold, the authentication credential needs to be provided by value.<a href="#section-1-14" class="pilcrow">¶</a></p>
+<p id="section-1-15">The decision about providing authentication credentials by value or by reference is left to application policies at C and the AS, which can take into account the specific C and RS involved in the present ACE execution. Furthermore, C and the AS could explicitly coordinate with each other about exchanging the authentication credentials of C and the RS as transported by value or instead identified by reference, e.g., by relying on the coordination method defined in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>.<a href="#section-1-15" class="pilcrow">¶</a></p>
 <p id="section-1-16">When using the formats introduced in this document, authentication credentials are specified by means of the CWT Confirmation Methods "kccs", "x5bag", "x5chain", "x5t", "x5u", "c5b", "c5c", "c5t", and "c5u" that are defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>.<a href="#section-1-16" class="pilcrow">¶</a></p>
 <p id="section-1-17">What is defined in this document is seamlessly applicable if TLS is used instead of DTLS, as defined in <span>[<a href="#RFC9430" class="cite xref">RFC9430</a>]</span>.<a href="#section-1-17" class="pilcrow">¶</a></p>
 <div id="terminology">
@@ -1295,11 +1295,11 @@ svg {
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">Readers are expected to be familiar with the terms and concepts described in the ACE framework for Authentication and Authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span><span>[<a href="#RFC9201" class="cite xref">RFC9201</a>]</span> and in its DTLS profile <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span>, as well as with terms and concepts related to CBOR Web Tokens (CWTs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span> and CWT Confirmation Methods <span>[<a href="#RFC8747" class="cite xref">RFC8747</a>]</span>.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">Readers are expected to be familiar with the terms and concepts described in the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span><span>[<a href="#RFC9201" class="cite xref">RFC9201</a>]</span> and in its DTLS profile <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span>, as well as with terms and concepts related to CWTs <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span> and CWT Confirmation Methods <span>[<a href="#RFC8747" class="cite xref">RFC8747</a>]</span>.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
 <p id="section-1.1-3">The terminology for entities in the considered architecture is defined in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>. In particular, this includes client (C), resource server (RS), and authorization server (AS).<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <p id="section-1.1-4">Readers are also expected to be familiar with the terms and concepts related to CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, CBOR <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, Concise Data Definition Language (CDDL) <span>[<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>, COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>, DTLS <span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span><span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>, and the use of raw public keys in DTLS <span>[<a href="#RFC7250" class="cite xref">RFC7250</a>]</span>.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 <p id="section-1.1-5">Note that the term "endpoint" is used here following its OAuth definition <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, aimed at denoting resources such as /token and /introspect at the AS, and /authz-info at the RS. The CoAP definition, which is "[a]n entity participating in the CoAP protocol" <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, is not used in this document.<a href="#section-1.1-5" class="pilcrow">¶</a></p>
-<p id="section-1.1-6">This document also refers to the term "authentication credential", which denotes the information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of authentication credentials are CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
+<p id="section-1.1-6">This document also refers to the term "authentication credential", which denotes information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of formats of authentication credentials are CCSs <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="notations">
@@ -1307,7 +1307,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
         <h3 id="name-notations">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-notations" class="section-name selfRef">Notations</a>
         </h3>
-<p id="section-1.2-1">Examples throughout this document are expressed in CBOR diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>. Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">Examples throughout this document are expressed in CBOR extended diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span> ("diagnostic notation"). Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <p id="section-1.2-2">In the CBOR diagnostic notation used in this document, constructs of the form e'SOME_NAME' are replaced by the value assigned to SOME_NAME in the CDDL model shown in <a href="#fig-cddl-model" class="auto internal xref">Figure 19</a> of <a href="#sec-cddl-model" class="auto internal xref">Appendix B</a>. For example, {e'x5chain' : h'3081...cb02'} stands for {24 : h'3081...cb02'}.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 <p id="section-1.2-3">Note to RFC Editor: Please delete the paragraph immediately preceding this note. Also, in the CBOR diagnostic notation used in this document, please replace the constructs of the form e'SOME_NAME' with the value assigned to SOME_NAME in the CDDL model shown in <a href="#fig-cddl-model" class="auto internal xref">Figure 19</a> of <a href="#sec-cddl-model" class="auto internal xref">Appendix B</a>. Finally, please delete this note.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 </section>
@@ -1420,7 +1420,7 @@ In particular, the CCS <span class="bcp14">MUST</span> include the "cnf" claim s
 </pre>
 </div>
 <figcaption><a href="#figure-2" class="selfRef">Figure 2</a>:
-<a href="#name-access-token-response-examp" class="selfRef">Access Token Response Example for RPK Mode, with the Public Key of the RS Wrapped by a CCS, Conveyed within "rs_cnf"</a>
+<a href="#name-access-token-response-examp" class="selfRef">Access Token Response Example for RPK Mode, with the Public Key of the RS Wrapped by a CCS Conveyed within "rs_cnf"</a>
             </figcaption></figure>
 </div>
 </section>
@@ -1450,7 +1450,7 @@ In particular, the CCS <span class="bcp14">MUST</span> include the "cnf" claim s
             <p id="section-2.2-7.1.1">The payload of the access token response is as defined in <span><a href="https://rfc-editor.org/rfc/rfc9202#section-3.2.1" class="relref">Section 3.2.1</a> of [<a href="#RFC9202" class="cite xref">RFC9202</a>]</span>, with the difference that the "rs_cnf" parameter <span>[<a href="#RFC9201" class="cite xref">RFC9201</a>]</span> <span class="bcp14">MUST</span> contain a "ckt" structure, with value the thumbprint of COSE_KEY_RS.<a href="#section-2.2-7.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-2.2-8">When both public keys are specified as COSE_Key objects, it is possible to have both transported by value, or both identified by reference, or one transported by value while the other one identified by reference.<a href="#section-2.2-8" class="pilcrow">¶</a></p>
+<p id="section-2.2-8">When both public keys are specified as COSE_Key objects, it is possible to have them both transported by value, or both identified by reference, or one transported by value while the other one identified by reference.<a href="#section-2.2-8" class="pilcrow">¶</a></p>
 <p id="section-2.2-9">Note that the use of COSE Key thumbprints per <span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span> is applicable only to authentication credentials that are COSE_Key objects. That is, the 'ckt' structure <span class="bcp14">MUST NOT</span> be used to identify authentication credentials of other formats and that include a COSE_Key object as part of their content, such as CCSs as defined in <a href="#sec-rpk-mode-kccs" class="auto internal xref">Section 2.1</a> of this document.<a href="#section-2.2-9" class="pilcrow">¶</a></p>
 <div id="examples-1">
 <section id="section-2.2.1">
@@ -1601,7 +1601,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </li>
       </ul>
 <p id="section-3-8">For the "req_cnf" parameter of the access token request, the "rs_cnf" parameter of the access token response, and the "cnf" claim of the access token, the structures "x5bag", "x5chain", "x5t", "x5u", "c5b", "c5c", "c5t", and "c5u" are defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>, together with their identifiers.<a href="#section-3-8" class="pilcrow">¶</a></p>
-<p id="section-3-9">When using either of the structures, the specified authentication credential is just the end-entity certificate.<a href="#section-3-9" class="pilcrow">¶</a></p>
+<p id="section-3-9">When using either of the structures above, the specified authentication credential is just the end-entity certificate.<a href="#section-3-9" class="pilcrow">¶</a></p>
 <p id="section-3-10">As per <span>[<a href="#RFC6347" class="cite xref">RFC6347</a>]</span> and <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>, a public key certificate is specified in the Certificate message of the DTLS handshake. For X.509 certificates, the TLS Certificate Type is "X509", as defined in <span>[<a href="#RFC6091" class="cite xref">RFC6091</a>]</span>. For C509 certificates, the TLS certificate type is "C509 Certificate", as defined in <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-3-10" class="pilcrow">¶</a></p>
 <p id="section-3-11">It is not required that AUTH_CRED_C and AUTH_CRED_RS are both X.509 certificates or both C509 certificates. Also, it is not required that AUTH_CRED_C and AUTH_CRED_RS are both transported by value or both identified by reference.<a href="#section-3-11" class="pilcrow">¶</a></p>
 <p id="section-3-12">Finally, one of the two authentication credentials can be a public key certificate, while the other one can be a raw public key. This is consistent with the admitted, combined use of raw public keys and certificates, as discussed in <span><a href="https://rfc-editor.org/rfc/rfc7250#section-5.3" class="relref">Section 5.3</a> of [<a href="#RFC7250" class="cite xref">RFC7250</a>]</span>.<a href="#section-3-12" class="pilcrow">¶</a></p>
@@ -1641,7 +1641,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-5" class="selfRef">Figure 5</a>:
-<a href="#name-access-token-request-example-" class="selfRef">Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Transported by Value within "req_cnf"</a>
+<a href="#name-access-token-request-example-" class="selfRef">Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Transported by Value within "req_cnf"</a>
           </figcaption></figure>
 </div>
 <p id="section-3.1-3"><a href="#fig-example-AS-to-C-x509" class="auto internal xref">Figure 6</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5chain" structure, transporting by value only the X.509 certificate of the RS.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
@@ -1678,11 +1678,11 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-6" class="selfRef">Figure 6</a>:
-<a href="#name-access-token-response-example" class="selfRef">Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Transported by Value within "rs_cnf"</a>
+<a href="#name-access-token-response-example" class="selfRef">Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Transported by Value within "rs_cnf"</a>
           </figcaption></figure>
 </div>
 <p id="section-3.1-5">The following shows a variation of the two previous examples, where X.509 certificates used as authentication credentials are instead identified by reference.<a href="#section-3.1-5" class="pilcrow">¶</a></p>
-<p id="section-3.1-6"><a href="#fig-example-C-to-AS-x509-ref" class="auto internal xref">Figure 7</a> shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying by reference its X.509 certificate.<a href="#section-3.1-6" class="pilcrow">¶</a></p>
+<p id="section-3.1-6"><a href="#fig-example-C-to-AS-x509-ref" class="auto internal xref">Figure 7</a> shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying its X.509 certificate by reference.<a href="#section-3.1-6" class="pilcrow">¶</a></p>
 <span id="name-access-token-request-example-f"></span><div id="fig-example-C-to-AS-x509-ref">
 <figure id="figure-7">
           <div class="alignLeft art-text artwork" id="section-3.1-7.1">
@@ -1701,10 +1701,10 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-7" class="selfRef">Figure 7</a>:
-<a href="#name-access-token-request-example-f" class="selfRef">Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Identified by Reference within "req_cnf"</a>
+<a href="#name-access-token-request-example-f" class="selfRef">Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Identified by Reference within "req_cnf"</a>
           </figcaption></figure>
 </div>
-<p id="section-3.1-8"><a href="#fig-example-AS-to-C-x509-ref" class="auto internal xref">Figure 8</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying by reference the X.509 certificate of the RS.<a href="#section-3.1-8" class="pilcrow">¶</a></p>
+<p id="section-3.1-8"><a href="#fig-example-AS-to-C-x509-ref" class="auto internal xref">Figure 8</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying the X.509 certificate of the RS by reference.<a href="#section-3.1-8" class="pilcrow">¶</a></p>
 <span id="name-access-token-response-example-"></span><div id="fig-example-AS-to-C-x509-ref">
 <figure id="figure-8">
           <div class="alignLeft art-text artwork" id="section-3.1-9.1">
@@ -1726,7 +1726,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-8" class="selfRef">Figure 8</a>:
-<a href="#name-access-token-response-example-" class="selfRef">Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Identified by Reference within "rs_cnf"</a>
+<a href="#name-access-token-response-example-" class="selfRef">Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Identified by Reference within "rs_cnf"</a>
           </figcaption></figure>
 </div>
 </section>
@@ -1744,7 +1744,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
           <p id="section-4-2.1.1">When using the CWT Confirmation Method 'ckt' for identifying by reference a COSE_Key object that is used for specifying a raw public key, the security considerations from <span>[<a href="#RFC9679" class="cite xref">RFC9679</a>]</span> apply.<a href="#section-4-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-2.2">
-          <p id="section-4-2.2.1">When using public key certificates as authentication credentials, the security considerations from <span><a href="https://rfc-editor.org/rfc/rfc8446#appendix-C.2" class="relref">Appendix C.2</a> of [<a href="#RFC8446" class="cite xref">RFC8446</a>]</span> apply.<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-4-2.2.1">When using public key certificates as authentication credentials, the security considerations from <span><a href="https://rfc-editor.org/rfc/rfc9846#appendix-C.2" class="relref">Appendix C.2</a> of [<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> apply.<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-2.3">
           <p id="section-4-2.3.1">When using X.509 certificates as authentication credentials, the security considerations from <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, <span>[<a href="#RFC6818" class="cite xref">RFC6818</a>]</span>, <span>[<a href="#RFC9549" class="cite xref">RFC9549</a>]</span>, <span>[<a href="#RFC9598" class="cite xref">RFC9598</a>]</span>, <span>[<a href="#RFC9608" class="cite xref">RFC9608</a>]</span>, and <span>[<a href="#RFC9618" class="cite xref">RFC9618</a>]</span> apply.<a href="#section-4-2.3.1" class="pilcrow">¶</a></p>
@@ -1753,7 +1753,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
           <p id="section-4-2.4.1">When using C509 certificates as authentication credentials, the security considerations from <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span> apply.<a href="#section-4-2.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-4-3">Consistent with the ACE architecture, C and the RS securely obtain each others' authentication credential from the AS acting as trusted third party, i.e., through the access token response sent to C and through the issued access token uploaded to the RS, respectively.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-3">Consistent with the ACE architecture, C and the RS securely obtain each others' authentication credential from the AS acting as trusted third party, i.e., through the access token response sent to C and through the issued access token uploaded at the RS, respectively.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">Nevertheless, C and the RS are responsible for verifying the integrity and validity of obtained authentication credentials when those are CCSs or public key certificates as defined in this document.<a href="#section-4-4" class="pilcrow">¶</a></p>
 <p id="section-4-5">For public key certificates, verifying their validity may require using a Real-Time Clock (RTC). Trusted certification authorities (CAs) should be selected very carefully and certificate revocation should be supported. The revocation mechanism specifically used depends on the application. For example Certificate Revocation Lists <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span> or the Online Certificate Status Protocol (OCSP) <span>[<a href="#RFC6960" class="cite xref">RFC6960</a>]</span> may be used when authentication credentials are X.509 certificates.<a href="#section-4-5" class="pilcrow">¶</a></p>
 <p id="section-4-6">Similarly for CCSs, verifying their validity and handling their revocation require C and the RS to very carefully select relevant trust anchors and to have a well-defined trust-establishment process.<a href="#section-4-6" class="pilcrow">¶</a></p>
@@ -1781,11 +1781,11 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 <dl class="references">
 <dt id="I-D.ietf-ace-edhoc-oscore-profile">[I-D.ietf-ace-edhoc-oscore-profile]</dt>
         <dd>
-<span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Tiloca, M.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Ephemeral Diffie-Hellman Over COSE (EDHOC) and Object Security for Constrained Environments (OSCORE) Profile for Authentication and Authorization for Constrained Environments (ACE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-edhoc-oscore-profile-10</span>, <time datetime="2026-03-01" class="refDate">1 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-10">https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-10</a>&gt;</span>. </dd>
+<span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Tiloca, M.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Lightweight Authenticated Key Exchange (LAKE) and Object Security for Constrained RESTful Environments (OSCORE) Profile of the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-edhoc-oscore-profile-12</span>, <time datetime="2026-10-22" class="refDate">22 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-12">https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-12</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-cose-cbor-encoded-cert">[I-D.ietf-cose-cbor-encoded-cert]</dt>
         <dd>
-<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-19</span>, <time datetime="2026-05-11" class="refDate">11 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19</a>&gt;</span>. </dd>
+<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-21</span>, <time datetime="2026-09-24" class="refDate">24 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -1830,10 +1830,6 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 <dt id="RFC8392">[RFC8392]</dt>
         <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Wahlstroem, E.</span>, <span class="refAuthor">Erdtman, S.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"CBOR Web Token (CWT)"</span>, <span class="seriesInfo">RFC 8392</span>, <span class="seriesInfo">DOI 10.17487/RFC8392</span>, <time datetime="2018-05" class="refDate">May 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8392">https://www.rfc-editor.org/rfc/rfc8392</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8446">[RFC8446]</dt>
-        <dd>
-<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8446">https://www.rfc-editor.org/rfc/rfc8446</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8610">[RFC8610]</dt>
         <dd>
@@ -1895,6 +1891,10 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
         <dd>
 <span class="refAuthor">Isobe, K.</span>, <span class="refAuthor">Tschofenig, H.</span>, and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"CBOR Object Signing and Encryption (COSE) Key Thumbprint"</span>, <span class="seriesInfo">RFC 9679</span>, <span class="seriesInfo">DOI 10.17487/RFC9679</span>, <time datetime="2024-12" class="refDate">December 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9679">https://www.rfc-editor.org/rfc/rfc9679</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC9846">[RFC9846]</dt>
+        <dd>
+<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 9846</span>, <span class="seriesInfo">DOI 10.17487/RFC9846</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9846">https://www.rfc-editor.org/rfc/rfc9846</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="SHA-256">[SHA-256]</dt>
       <dd>
 <span class="refAuthor">NIST</span>, <span class="refTitle">"Secure Hash Standard"</span>, <span class="seriesInfo">NIST FIPS PUB 180-4, DOI 10.6028/NIST.FIPS.180-4 </span>, <time datetime="2015-08" class="refDate">August 2015</time>, <span>&lt;<a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf</a>&gt;</span>. </dd>
@@ -1910,7 +1910,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 <dl class="references">
 <dt id="I-D.ietf-ace-workflow-and-params">[I-D.ietf-ace-workflow-and-params]</dt>
         <dd>
-<span class="refAuthor">Tiloca, M.</span> and <span class="refAuthor">G. Selander</span>, <span class="refTitle">"Short Distribution Chain (SDC) Workflow and New OAuth Parameters for the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-workflow-and-params-07</span>, <time datetime="2026-03-02" class="refDate">2 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-07">https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-07</a>&gt;</span>. </dd>
+<span class="refAuthor">Tiloca, M.</span> and <span class="refAuthor">G. Selander</span>, <span class="refTitle">"Short Distribution Chain (SDC) Workflow and New OAuth Parameters for the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-workflow-and-params-09</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-09">https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-09</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6091">[RFC6091]</dt>
         <dd>
@@ -1934,7 +1934,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
       <h2 id="name-examples-with-hybrid-settin">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-examples-with-hybrid-settin" class="section-name selfRef">Examples with Hybrid Settings</a>
       </h2>
-<p id="appendix-A-1">This section provides additional examples where, within the same ACE execution workflow, C and the RS use different formats of raw public keys (see <a href="#ssec-example-hybrid-1" class="auto internal xref">Appendix A.1</a>), or different formats of certificates (see <a href="#ssec-example-hybrid-2" class="auto internal xref">Appendix A.2</a>), or a combination of the RPK mode and certificate mode (see <a href="#ssec-example-hybrid-3" class="auto internal xref">Appendix A.3</a>).<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">This section provides additional examples where, within the same ACE execution, C and the RS use different formats of raw public keys (see <a href="#ssec-example-hybrid-1" class="auto internal xref">Appendix A.1</a>), or different formats of certificates (see <a href="#ssec-example-hybrid-2" class="auto internal xref">Appendix A.2</a>), or a combination of the RPK mode and certificate mode (see <a href="#ssec-example-hybrid-3" class="auto internal xref">Appendix A.3</a>).<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <div id="ssec-example-hybrid-1">
 <section id="appendix-A.1">
         <h3 id="name-rpk-mode-raw-public-keys-of">
@@ -2046,7 +2046,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-11" class="selfRef">Figure 11</a>:
-<a href="#name-access-token-request-example-for" class="selfRef">Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Transported by Value within "req_cnf"</a>
+<a href="#name-access-token-request-example-for" class="selfRef">Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Transported by Value within "req_cnf"</a>
           </figcaption></figure>
 </div>
 <p id="appendix-A.2-3"><a href="#fig-example-AS-to-C-c509" class="auto internal xref">Figure 12</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5c" structure, transporting by value only the C509 certificate of the RS.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
@@ -2085,11 +2085,11 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-12" class="selfRef">Figure 12</a>:
-<a href="#name-access-token-response-example-fo" class="selfRef">Access Token Response Example for Certificate Mode with a C509 Certificate as Authentication Credential of the RS, Transported by Value within "rs_cnf"</a>
+<a href="#name-access-token-response-example-fo" class="selfRef">Access Token Response Example for Certificate Mode, with a C509 Certificate as the Authentication Credential of the RS Transported by Value within "rs_cnf"</a>
           </figcaption></figure>
 </div>
-<p id="appendix-A.2-5">The following shows a variation of the two previous examples, where certificates used as authentication credentials are instead identified by reference.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-6"><a href="#fig-example-C-to-AS-x509-ref-2" class="auto internal xref">Figure 13</a> shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying by reference its X.509 certificate.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-5">The following shows a variation of the two previous examples, where the certificates used as authentication credentials are instead identified by reference.<a href="#appendix-A.2-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-6"><a href="#fig-example-C-to-AS-x509-ref-2" class="auto internal xref">Figure 13</a> shows an example of access token request from C to the AS. In the example, C specifies its authentication credential by means of an "x5t" structure, identifying its X.509 certificate by reference.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
 <span id="name-access-token-request-example-for-"></span><div id="fig-example-C-to-AS-x509-ref-2">
 <figure id="figure-13">
           <div class="alignLeft art-text artwork" id="appendix-A.2-7.1">
@@ -2108,10 +2108,10 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-13" class="selfRef">Figure 13</a>:
-<a href="#name-access-token-request-example-for-" class="selfRef">Access Token Request Example for Certificate Mode with an X.509 Certificate as Authentication Credential of C, Identified by Reference within "req_cnf"</a>
+<a href="#name-access-token-request-example-for-" class="selfRef">Access Token Request Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of C Identified by Reference within "req_cnf"</a>
           </figcaption></figure>
 </div>
-<p id="appendix-A.2-8"><a href="#fig-example-AS-to-C-c509-ref-2" class="auto internal xref">Figure 14</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5t" structure, identifying by reference the C509 certificate of the RS.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-8"><a href="#fig-example-AS-to-C-c509-ref-2" class="auto internal xref">Figure 14</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of a "c5t" structure, identifying the C509 certificate of the RS by reference.<a href="#appendix-A.2-8" class="pilcrow">¶</a></p>
 <span id="name-access-token-response-example-for"></span><div id="fig-example-AS-to-C-c509-ref-2">
 <figure id="figure-14">
           <div class="alignLeft art-text artwork" id="appendix-A.2-9.1">
@@ -2133,7 +2133,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-14" class="selfRef">Figure 14</a>:
-<a href="#name-access-token-response-example-for" class="selfRef">Access Token Response Example for Certificate Mode with a C509 Certificate as Authentication Credential of the RS, Identified by Reference within "rs_cnf"</a>
+<a href="#name-access-token-response-example-for" class="selfRef">Access Token Response Example for Certificate Mode, with a C509 Certificate as the Authentication Credential of the RS Identified by Reference within "rs_cnf"</a>
           </figcaption></figure>
 </div>
 </section>
@@ -2229,7 +2229,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-16" class="selfRef">Figure 16</a>:
-<a href="#name-access-token-response-example-for-" class="selfRef">Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Transported by Value within "rs_cnf"</a>
+<a href="#name-access-token-response-example-for-" class="selfRef">Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Transported by Value within "rs_cnf"</a>
           </figcaption></figure>
 </div>
 <p id="appendix-A.3-5">The following shows a variation of the two previous examples, where one authentication credential is a raw public key specified by a COSE_Key Object and the other authentication credential is an X.509 certificate, with both credentials identified by reference.<a href="#appendix-A.3-5" class="pilcrow">¶</a></p>
@@ -2255,7 +2255,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 <a href="#name-access-token-request-example-for-rp" class="selfRef">Access Token Request Example for RPK Mode, with the Public Key of C Specified as a COSE_Key Object Identified by Reference within "req_cnf"</a>
           </figcaption></figure>
 </div>
-<p id="appendix-A.3-8"><a href="#fig-example-AS-to-C-x509-ref-2" class="auto internal xref">Figure 18</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying by reference the X.509 certificate of the RS.<a href="#appendix-A.3-8" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-8"><a href="#fig-example-AS-to-C-x509-ref-2" class="auto internal xref">Figure 18</a> shows an example of access token response from the AS to C. In the example, the AS specifies the authentication credential of the RS by means of an "x5t" structure, identifying the X.509 certificate of the RS by reference.<a href="#appendix-A.3-8" class="pilcrow">¶</a></p>
 <span id="name-access-token-response-example-for-c"></span><div id="fig-example-AS-to-C-x509-ref-2">
 <figure id="figure-18">
           <div class="alignLeft art-text artwork" id="appendix-A.3-9.1">
@@ -2277,7 +2277,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 </pre>
 </div>
 <figcaption><a href="#figure-18" class="selfRef">Figure 18</a>:
-<a href="#name-access-token-response-example-for-c" class="selfRef">Access Token Response Example for Certificate Mode with an X.509 Certificate as Authentication Credential of the RS, Identified by Reference within "rs_cnf"</a>
+<a href="#name-access-token-response-example-for-c" class="selfRef">Access Token Response Example for Certificate Mode, with an X.509 Certificate as the Authentication Credential of the RS Identified by Reference within "rs_cnf"</a>
           </figcaption></figure>
 </div>
 </section>
@@ -2292,7 +2292,7 @@ If AUTH_CRED_RS is a C509 certificate, the "rs_cnf" parameter <span class="bcp14
 <p id="appendix-B-1">This section is to be removed before publishing as an RFC.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <span id="name-cddl-model-2"></span><div id="fig-cddl-model">
 <figure id="figure-19">
-        <div class="alignLeft art-cddl art-text artwork" id="appendix-B-2.1">
+        <div class="lang-cddl sourcecode" id="appendix-B-2.1">
 <pre>
 ; CWT Confirmation Methods
 x5t = 6
@@ -2314,22 +2314,25 @@ c5c = 26
 <a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-document-updates" class="section-name selfRef">Document Updates</a>
       </h2>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<div id="sec-03-04">
+<div id="sec-04-05">
 <section id="appendix-C.1">
-        <h3 id="name-version-03-to-04">
-<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
+        <h3 id="name-version-04-to-05">
+<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-version-04-to-05" class="section-name selfRef">Version -04 to -05</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-C.1-1.1">
-            <p id="appendix-C.1-1.1.1">Editorial fixes and improvements.<a href="#appendix-C.1-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.1-1.1.1">Updated references.<a href="#appendix-C.1-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-C.1-1.2">
+            <p id="appendix-C.1-1.2.1">Editorial fixes and improvements.<a href="#appendix-C.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="sec-02-03">
+<div id="sec-03-04">
 <section id="appendix-C.2">
-        <h3 id="name-version-02-to-03">
-<a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
+        <h3 id="name-version-03-to-04">
+<a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-C.2-1.1">
@@ -2338,56 +2341,68 @@ c5c = 26
         </ul>
 </section>
 </div>
-<div id="sec-01-02">
+<div id="sec-02-03">
 <section id="appendix-C.3">
-        <h3 id="name-version-01-to-02">
-<a href="#appendix-C.3" class="section-number selfRef">C.3. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
+        <h3 id="name-version-02-to-03">
+<a href="#appendix-C.3" class="section-number selfRef">C.3. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-C.3-1.1">
-            <p id="appendix-C.3-1.1.1">Considerations on providing credentials by value or by reference.<a href="#appendix-C.3-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.3-1.1.1">Editorial fixes and improvements.<a href="#appendix-C.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.2">
-            <p id="appendix-C.3-1.2.1">Minor fixes in examples.<a href="#appendix-C.3-1.2.1" class="pilcrow">¶</a></p>
+        </ul>
+</section>
+</div>
+<div id="sec-01-02">
+<section id="appendix-C.4">
+        <h3 id="name-version-01-to-02">
+<a href="#appendix-C.4" class="section-number selfRef">C.4. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-C.4-1.1">
+            <p id="appendix-C.4-1.1.1">Considerations on providing credentials by value or by reference.<a href="#appendix-C.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.3">
-            <p id="appendix-C.3-1.3.1">Added more examples with hybrid settings.<a href="#appendix-C.3-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.2">
+            <p id="appendix-C.4-1.2.1">Minor fixes in examples.<a href="#appendix-C.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.4">
-            <p id="appendix-C.3-1.4.1">Extended security considerations.<a href="#appendix-C.3-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.3">
+            <p id="appendix-C.4-1.3.1">Added more examples with hybrid settings.<a href="#appendix-C.4-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.5">
-            <p id="appendix-C.3-1.5.1">Updated CBOR abbreviations for a more efficient use of codepoints.<a href="#appendix-C.3-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.4">
+            <p id="appendix-C.4-1.4.1">Extended security considerations.<a href="#appendix-C.4-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.6">
-            <p id="appendix-C.3-1.6.1">Updated references.<a href="#appendix-C.3-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.5">
+            <p id="appendix-C.4-1.5.1">Updated CBOR abbreviations for a more efficient use of codepoints.<a href="#appendix-C.4-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.7">
-            <p id="appendix-C.3-1.7.1">Editorial improvements.<a href="#appendix-C.3-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.6">
+            <p id="appendix-C.4-1.6.1">Updated references.<a href="#appendix-C.4-1.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-C.4-1.7">
+            <p id="appendix-C.4-1.7.1">Editorial improvements.<a href="#appendix-C.4-1.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-00-01">
-<section id="appendix-C.4">
+<section id="appendix-C.5">
         <h3 id="name-version-00-to-01">
-<a href="#appendix-C.4" class="section-number selfRef">C.4. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
+<a href="#appendix-C.5" class="section-number selfRef">C.5. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.4-1.1">
-            <p id="appendix-C.4-1.1.1">Enabled use of COSE Keys identified by reference with a thumbprint.<a href="#appendix-C.4-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.5-1.1">
+            <p id="appendix-C.5-1.1.1">Enabled use of COSE Keys identified by reference with a thumbprint.<a href="#appendix-C.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.2">
-            <p id="appendix-C.4-1.2.1">Changed CBOR abbreviations to not collide with existing codepoints.<a href="#appendix-C.4-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.2">
+            <p id="appendix-C.5-1.2.1">Changed CBOR abbreviations to not collide with existing codepoints.<a href="#appendix-C.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.3">
-            <p id="appendix-C.4-1.3.1">Fixes in the examples in CBOR diagnostic notation.<a href="#appendix-C.4-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.3">
+            <p id="appendix-C.5-1.3.1">Fixes in the examples in CBOR diagnostic notation.<a href="#appendix-C.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.4">
-            <p id="appendix-C.4-1.4.1">Updated references.<a href="#appendix-C.4-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.4">
+            <p id="appendix-C.5-1.4.1">Updated references.<a href="#appendix-C.5-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.5">
-            <p id="appendix-C.4-1.5.1">Editorial improvements.<a href="#appendix-C.4-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.5">
+            <p id="appendix-C.5-1.5.1">Editorial improvements.<a href="#appendix-C.5-1.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
